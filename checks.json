@@ -1,0 +1,21 @@
+{
+  "rank_test": {
+    "cases": 3,
+    "diagonal_size": 2048,
+    "rank_bound_before_rounding": 3.641455
+  },
+  "cores_and_tilts": {
+    "free_intervals": 10,
+    "tilts": 12
+  },
+  "buffers": {
+    "endpoint_cases": 48,
+    "relative_tolerance": 1e-12
+  },
+  "shells": {
+    "levels": 286
+  },
+  "purification": {
+    "paired_cuts": 18
+  }
+}

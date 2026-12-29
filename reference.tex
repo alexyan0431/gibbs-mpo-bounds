@@ -1,0 +1,250 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,top=24mm,bottom=24mm,left=22mm,right=22mm,headheight=18pt,headsep=11pt,footskip=27pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor,booktabs,tikz,microtype,titlesec}
+\definecolor{ink}{HTML}{172D40}
+\definecolor{blue}{HTML}{204C72}
+\definecolor{teal}{HTML}{006F69}
+\definecolor{soft}{HTML}{4B6377}
+\definecolor{rust}{HTML}{A34720}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,urlcolor=teal,citecolor=teal,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={Fixed-error MPO lower bounds for long-range Gibbs states},pdfauthor={Liangchen Yan}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\linespread{1.055}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\makeatletter
+\def\ps@note{\def\@oddhead{\vbox{\hbox to\textwidth{\small\sffamily\bfseries\color{teal}QUANTUM STATISTICAL MECHANICS\hfil\normalfont\small\sffamily\color{soft}Research note\quad / \quad Version 1\quad / \quad 29 Dec 2026}\vskip4pt{\color{blue!40}\hrule height .5pt}}}
+\let\@evenhead\@oddhead
+\def\@oddfoot{\small\sffamily\color{soft}Long-range Gibbs states\quad / \quad Fixed global trace-norm error\hfill\bfseries\color{teal}\thepage}
+\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\titleformat{\section}{\bfseries\fontsize{16}{19}\selectfont\color{ink}}{\sffamily\color{teal}\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{6pt}{6pt}
+\newcommand{\key}[1]{\par\textbf{\color{blue}#1.}\enspace}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\OSR}{\operatorname{OSR}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\pc}[1]{\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/#1}{\##1}}
+\newcommand{\titov}{https://github.com/DTitovAI/physics-commons-research/blob/ab7e6ba292f23278a37730c1fa12d01e739cc6e9/pc-5539/proof.md}
+\newcommand{\kuang}{https://github.com/fykuang02/open-problem/blob/b036650a4b4ff4f950a0ca1bb32cecc17d7069c6/problems/PC-5539/README.md}
+\begin{document}\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\pdfbookmark[1]{Statement and scope}{start}
+{\fontsize{23}{27}\selectfont\bfseries Fixed-error MPO lower bounds\\for long-range Gibbs states\par}
+\vspace{5pt}
+{\sffamily\bfseries Liangchen Yan\quad\normalfont\sffamily\color{soft}Tsinghua University\par}\vspace{3pt}
+{\sffamily\color{teal}One-dimensional open chains\quad / \quad Positive temperature\quad / \quad Natural site order\par}
+\vspace{6pt}
+Can every summable power-law interaction on a chain admit a polynomial-size matrix product operator (MPO) for its Gibbs state? For every $1<\alpha<2$ we give a negative answer at sufficiently low fixed temperature. The obstruction survives a constant global error and is already present in diagonal Ising models. It concerns representation size even if computation is unrestricted.
+
+\key{Model}On $2N$ qubits in spatial order let
+\[
+ H=\sum_i h_i+\sum_{i<j}h_{ij},\quad
+ \|h_i\|\le J,\quad \|h_{ij}\|\le J|i-j|^{-\alpha},\qquad
+ \rho_H=e^{-\beta H}/\Tr e^{-\beta H}.
+\]
+Here $J>0$, terms are Hermitian, $\|\cdot\|$ is operator norm, $B=\beta J$ is fixed and logs are natural unless marked. Let $D_\varepsilon(H)$ be the least maximum bond dimension of an open-boundary MPO $X$ with $\|X-\rho_H\|_1\le\varepsilon$, where $\|\cdot\|_1$ is the unhalved trace norm. Complex $X$ is allowed with no positivity, Hermiticity or trace constraint. Write $L_\alpha(N)=\sup_H\log D_\varepsilon(H)$ at fixed $B,\varepsilon$.
+
+\key{Theorem}Fix $B\ge60$ and $0<\varepsilon<1$. With constants independent of $N$, the following bounds hold for all sufficiently large $N$.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Decay & Lower bound on $L_\alpha(N)$ & Upper bound on $L_\alpha(N)$\\
+\midrule
+$1<\alpha<2$ & $\Omega(N^{2(2-\alpha)/3})$ & $O(N^{2-\alpha})$\\
+$\alpha=2$ & $\Omega(\log N)$ & $O(\log N)$\\
+$\alpha>2$ & --- & $O(\log N)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each $1<\alpha\le2$, the lower bound uses restrictions of one inhomogeneous zero-field Ising interaction, independent of $N$ and $B$, with all nearest-neighbour bonds ferromagnetic at strength $J$. The same lower bound holds for $\Tr X=1$ and $\frac12\|X-\rho_H\|_1\le\varepsilon<1$. The upper bounds hold at every fixed $B>0$ and follow from a known cut estimate [1].
+
+\key{What remains open}At $\alpha=3/2$ the bounds on the logarithm are $N^{1/3}$ and $N^{1/2}$ up to constants. Does $O(N^{1/3})$ hold for all allowed quantum chains? The theorem leaves this question open. Its scope excludes claims about arbitrary site permutations, local observables, or the runtime of other simulation methods.
+
+\key{Proof map}Section 1 turns a single rare-event test into a robust rank bound. Sections 2--4 build that test. Section 5 derives the upper bounds and Section 6 compares the two public results on Physics Commons problem PC-5539.
+
+\newpage
+\section{A test for approximate operator Schmidt rank}\label{rank}
+Split the chain at its central bond into $A,C$. The operator Schmidt rank $\OSR(X)$ is the minimum number of products $A_i\otimes C_i$ summing to $X$. Cutting an MPO expansion at its middle virtual index shows $D\ge\OSR(X)$ for an MPO of maximum bond $D$.
+
+Measure in the spin basis on each side and group outcomes locally. Write $P$ for the joint probability matrix of the target state, $p,r$ for its marginals and $Z$ for the possibly complex output matrix of $X$. The local linear maps send each product operator to a rank-at-most-one matrix. Thus $\rank Z\le\OSR(X)$. Suppose an event $G$ obeys
+\[
+ P(G^c)\le\delta,\qquad (p\otimes r)(G)\le\eta .
+\]
+We show for either error convention on page 1 that
+\begin{equation}\label{eq:rank}
+ \delta\le (1-\varepsilon)/4\quad\Longrightarrow\quad
+ \OSR(X)\ \ge\ \frac{(1-\varepsilon)^4}{256(1+2\varepsilon)^2\,\eta}.
+\end{equation}
+The use of a joint test makes the dependence on the error dimension free. For context on information and rank see [5,6].
+
+\key{Step 1. Control every event}Choosing diagonal phases constant on the grouped outcomes gives $\sum_{ij}|Z_{ij}-P_{ij}|\le\|X-\rho_H\|_1$ by trace duality. Thus the total absolute mass of $Z$ is at most $1+2\varepsilon$ and $|Z(E)-P(E)|\le\varepsilon$ for every event $E$. For the trace-one convention the latter uses the opposite error on $E^c$, so its modulus is at most half the total absolute error. Nothing here requires $Z$ to be a probability matrix.
+
+\key{Step 2. Trim rows and columns}Put $K=8(1+2\varepsilon)/(1-\varepsilon)$. Discard zero marginal supports. From the original matrix discard each row with $\sum_j|Z_{ij}|>Kp_i$ and each column with $\sum_i|Z_{ij}|>Kr_j$. The target mass lost is at most $2(1+2\varepsilon)/K$. On the surviving rectangle let $E$ be the part of $G$ retained. Then
+\[
+ |Z(E)|\ge 1-\delta-2(1+2\varepsilon)/K-\varepsilon\ge (1-\varepsilon)/2 .
+\]
+
+\key{Step 3. Bound the weighted matrix}On this rectangle set $U_{ij}=Z_{ij}/\sqrt{p_i r_j}$. Weighted Cauchy--Schwarz gives, for unit vectors $a,b$,
+\[
+ |a^*Ub|\le
+ \left(\sum_{ij}|Z_{ij}|\,|a_i|^2/p_i\right)^{1/2}
+ \left(\sum_{ij}|Z_{ij}|\,|b_j|^2/r_j\right)^{1/2}\le K .
+\]
+Therefore $\|U\|_F\le K\sqrt{\rank Z}$, since restricting and rescaling cannot raise rank. Applying Cauchy--Schwarz on $E$ gives
+$|Z(E)|\le\|U\|_F\sqrt{(p\otimes r)(E)}\le K\sqrt{\rank Z\,\eta}$.
+Squaring proves \eqref{eq:rank}. In particular, exponentially small $\eta$ forces exponential rank even for fixed $\varepsilon$ close to one.
+
+\newpage
+\section{A uniform moment for a finite Ising block}\label{finite}
+A free interval of $m$ signs has weights proportional to $\exp(B\sum_{i<j}\sigma_i\sigma_j/(j-i)^2)$. Its mean spin $X=m^{-1}\sum_i\sigma_i$ has a symmetric law. We prove $\E X^2\ge0.99$ for every $m$ and $B\ge60$. The argument adapts the overlapping intervals of [2]. Only bonds inside the interval are used.
+
+\key{Independent bonds}Open length-$r$ bonds independently with probability $1-e^{-60/r^2}$. Write $u(K,\theta)$ for the probability that no connected component on $2K$ consecutive sites has at least $2\theta K$ vertices. For integer $C\ge100$ and $0.999\le\theta\le1$,
+\begin{equation}\label{eq:rec}
+ u(CK,\theta-100/C)\le0.01u(K,\theta)+2C^2u(K,\theta)^2.
+\end{equation}
+Indeed, use windows $W_i=[(i-1)K+1,(i+1)K]$ for $1\le i<2C$. Components of size at least $2\theta K$ in adjacent good windows intersect because their combined omissions are at most $4(1-\theta)K<K$. The odd windows tile the interval. Two disjoint bad windows cost at most $2C^2u^2$ by independence and a union bound.
+
+In the remaining failure case, fix a bad window $n$. Every window outside $n-1,n,n+1$ is good. Reveal all bonds of length at most $2K-1$, which decides these events. Set $d=\min(n,2C-n)$. For $d\le100$ the longer good run contains all but at most 51 odd windows, enough for the reduced density. For $d>100$ joining the two runs suffices since only two odd windows can be omitted. Take $L=\lfloor(d-1)/2\rfloor$ disjoint windows on each side, of indices $n-2i,n+2j$ for $1\le i,j\le L$. Their chosen components have pairwise cross distances between $2K+1$ and $2K(i+j+1)$. Every such bond is still fresh. The sum of inverse squared distances is at least
+\[
+ \theta^2\sum_{i,j=1}^L\frac1{(i+j+1)^2}
+ \ge\theta^2\sum_{a=2}^{L+1}\frac{a-1}{(a+1)^2}
+ \ge\frac{\theta^2}{3}\log\frac{L+3}{3}\ge\frac{\theta^2}{3}\log\frac d6 .
+\]
+No joining bond costs at most $(6/d)^4$ conditionally. Multiply by the bad-window probability and sum, using $2\sum_{d>100}(6/d)^4<0.01$. This proves \eqref{eq:rec}.
+
+\key{All lengths}Set $C_j=10^5(j+1)^3$, $K_j=\prod_{i=1}^j C_i$ and $\theta_j=1-\sum_{i=2}^j100/C_i\ge0.999875$. With $a_j=C_j^2u(K_j,\theta_j)$ the nearest bonds give $a_1\le 4C_1^3 e^{-60}<0.001$. Since $C_{j+1}/C_j\le4$, \eqref{eq:rec} gives $a_{j+1}\le0.16a_j+512a_j^2\le0.001$ inductively. When $2K_j\le m<2K_{j+1}$, use length-$2K_j$ windows at steps $K_j$, shortening the last step to align the right ends. Their number is $\lceil m/K_j\rceil-1\le2C_{j+1}$ and total length at most $2m$. With probability at least $1-0.008/C_j$, all are good and their union contains a component of size at least $0.9995m$. Below $2K_1$ use all nearest bonds, failing with probability at most $2K_1 e^{-60}$.
+
+\key{Spin law}For $z=B/r^2$ expand $e^{z\sigma_i\sigma_j}=e^z[(1-p)+p\,{\bf1}_{\sigma_i=\sigma_j}]$ with $p=1-e^{-2z}$. Open bonds carry the second term. Summing spins weights by two per component, whose signs are then independent and fair. Given other bonds the open probability is $p$ or $p/(2-p)=\tanh z\ge1-e^{-60/r^2}$. Averaging preserves the bound for any prefix, so sequential coupling dominates the independent graph. Thus $\E X^2=\E\sum_{\mathcal C}|\mathcal C|^2/m^2\ge0.999(0.9995)^2>0.99$.
+
+\newpage
+\section{One connected interaction for all chain lengths}\label{shells}
+Fix $1<\alpha\le2$ and put $\gamma=2(2-\alpha)/3$. Label each half by depth $1,2,\ldots$ from the cut, with cross distance $x+y-1$. At level $s\ge0$ let $R=2^s$ and take the depths $R,\ldots,2R-1$ on each half. For all $s$ beyond a fixed threshold put
+\[
+ K_s=2^{\lfloor\gamma\log_2(4R)\rfloor},\qquad m_s=R/(2K_s).
+\]
+Since $\gamma<1$, we may start once $K_s\le R/4$ for that level and every later one. Thus $m_s$ is an even integer of order $R^{1-\gamma}$. Use $K_s$ consecutive cells per side. In increasing depth each cell consists of $m_s$ core sites followed by $m_s$ buffer sites.
+
+\begin{center}
+\begin{tikzpicture}[x=.83cm,y=.9cm]
+\foreach \i in {0,...,3}{
+ \fill[teal!13] (4*\i,0) rectangle ++(1.98,.73);
+ \fill[blue!7] (4*\i+2,0) rectangle ++(1.98,.73);
+ \node[font=\sffamily\small,text=teal] at (4*\i+1,.36){core};
+ \node[font=\sffamily\small,text=blue] at (4*\i+3,.36){buffer};
+ \draw[rust,dashed] (4*\i+3,-.42)--(4*\i+3,.02);}
+\draw[ink] (0,-.2)--(16,-.2);
+\foreach \j in {0,...,31}{\fill[blue] (.25+.5*\j,-.2) circle (1.4pt);}
+\draw[<->,soft] (0,-.66)--node[fill=white,font=\small]{$R$ sites on one half of the chain}(16,-.66);
+\end{tikzpicture}\par
+\small\color{soft}A level with four cells. The dashed cuts define a comparison distribution only.
+\end{center}
+
+\key{Physical bonds}Every nearest pair, including the central pair, has term $-JZ_iZ_{i+1}$. In each core of length $m_s$ also put $-JZ_iZ_j/r^2$ at distances $r>1$. Buffers have only nearest bonds. Write $Q_s$ for the orthogonal Walsh matrix of size $K_s$, the tensor power of $\frac1{\sqrt2}\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$, with $Q_s=(1)$ at size one. Let $j_s$ be the exponent of two dividing $s+1$. Between each spin of left core $a$ and each spin of right core $b$ on that level put
+\begin{equation}\label{eq:couple}
+ -\frac{J(Q_s)_{ab}}{600\cdot2^{j_s}m_s^2} Z_x Z_y .
+\end{equation}
+All other terms vanish. The core bonds obey $r^{-2}\le r^{-\alpha}$. Each term in \eqref{eq:couple} has norm at most
+\[
+ \frac{4J K_s^{3/2}}{600 R^2}\le\frac{64J}{600}(4R)^{-\alpha}\le J(x+y-1)^{-\alpha}.
+\]
+This defines a single two-sided interaction. We restrict it to depths $1$ through $N$, deleting bonds with an absent endpoint.
+
+\key{Active levels at a fixed temperature}Set $n=\lfloor\log_2 N\rfloor$, $j=\lfloor\log_2(B/60)\rfloor$. Use the constructed levels with $s<n$ and $j_s=j$. Each is complete. They have constant spacing $2^{j+1}$ in $s$, and the same tilt $t=B/(600\cdot2^j)\in[0.1,0.2)$. Their total core count per side is
+\begin{equation}\label{eq:mass}
+ M=\sum_{\rm active}K_s\asymp_{\alpha,B}
+ \begin{cases} N^\gamma,&1<\alpha<2,\\ \log N,&\alpha=2 .\end{cases}
+\end{equation}
+For $\gamma>0$ the last active level is within $2^{j+1}$ indices of $n$ for large $n$. Summing $2^{\gamma(s+2)}$ over all $s<n$ gives the upper bound. At $\gamma=0$ each active level contributes one. Selection concerns the measured statistic only. No coupling depends on $B$ or $N$.
+
+\newpage
+\section{The test survives the physical nearest bonds}\label{event}
+\key{Comparison distribution}Delete the central bond and the middle bond inside every buffer on constructed levels $s<n$ on both halves. Leave the outer part $s\ge n$ intact. The last cut on each side separates that part from the retained cores, even when the outer level happens to be complete. Summing the free tails attached to a core gives constants by spin-flip symmetry. The inactive components therefore factor out. On the $M$ active cores per side let $X,Y$ denote vectors of mean spins. With $Q=\bigoplus_{\rm active}Q_s$, $F=X^{\mathsf T}QY$ and $\Lambda(u)=\log\E_0 e^{uF}$, the comparison law is exactly
+\[
+ dP_t=\exp(tF-\Lambda(t))\,dP_0 .
+\]
+In $P_0$ all cores are independent with their free Ising laws. Equation \eqref{eq:couple} gives the stated tilt upon summing the $m_s^2$ microscopic pairs for each core pair.
+
+\key{Exponential moments}Conditional on either side in $P_0$, symmetry, $|X_i|,|Y_i|\le1$, orthogonality and $\cosh z\le e^{z^2/2}$ give $\E_0(e^{uF}\mid X)\le e^{Mu^2/2}$ and likewise given $Y$. Put $a=Q^{\mathsf T}X$ and $v=0.99$. By Section~\ref{finite}, $\E_0 a_i^2\ge v$. Independence and symmetry give $\E_0 a_i^4\le\sum_jQ_{ji}^4+6\sum_{j<k}Q_{ji}^2Q_{ki}^2\le3$. Jensen first over $X$ and then for each $\cosh(ta_iY_i)$ gives
+\[
+ \Lambda(t)\ge\E_X\sum_i\log\E_{Y_i}\cosh(ta_iY_i)
+ \ge M(v^2t^2/2-t^4/4)\ge0.48Mt^2 .
+\]
+Here $\log\cosh z\ge z^2/2-z^4/12$, by integrating $\tanh z\ge z-z^3/3$ for $z\ge0$.
+
+\key{The event}Let $G=\{F\ge0.6tM\}$. Markov's inequality with $e^{-0.4tF}$ gives
+\[
+ P_t(G^c)\le e^{0.24Mt^2+\Lambda(0.6t)-\Lambda(t)}\le e^{-0.06Mt^2}.
+\]
+Under $P_0$, using $e^{0.6tF}$ gives $P_0(G)\le e^{-0.18Mt^2}$. Each marginal density of $P_t$ relative to its reference marginal is at most $e^{0.02Mt^2}$ by the conditional upper bound. Thus $(P_{t,X}\otimes P_{t,Y})(G)\le e^{-0.14Mt^2}$.
+
+\key{Restore the bonds}Sum out the buffers before comparing probabilities. Between exterior spins $\sigma,\tau$, a buffer of $m$ spins contributes $(2\cosh B)^{m+1}[1+\sigma\tau(\tanh B)^{m+1}]/2$ by the two eigenvalues of the Ising transfer matrix. The cut weight is $(2\cosh B)^m$. With a free endpoint their ratio is constant. The log ratio for the retained configuration has oscillation at most
+\[
+ C_{\alpha,B}=2B+4\sum_{s\ {\rm constructed}} K_s\,\operatorname{arctanh}\big((\tanh B)^{m_s+1}\big)<\infty .
+\]
+The first term covers the central bond. The series converges since $m_s$ grows geometrically and $B$ is fixed. Normalization and marginalization preserve the density bounds $e^{\pm C_{\alpha,B}}$. For the physical law, \eqref{eq:rank} applies with $\delta=e^{C_{\alpha,B}-0.06Mt^2}$ and $\eta=e^{2C_{\alpha,B}-0.14Mt^2}$. Consequently $\log D_\varepsilon(H)\ge0.14Mt^2-O_{\alpha,B,\varepsilon}(1)$ for sufficiently large $N$. Equation \eqref{eq:mass} proves the lower bounds.
+
+\newpage
+\section{From a purification to one global MPO}\label{upper}
+We include the known imaginary-time estimate of Kuang [1, Sec.~2] to compare the same error metric throughout. For a prefix cut write $H=H_L+H_R+V$. Denote the sum of norms of crossing terms by $W$ and its maximum over cuts by $W_{\max}$. For qubit pairs the 16 Pauli products give $V=\sum_a A_a\otimes B_a$ with $\sum_a\|A_a\|\|B_a\|\le16W$, since each Pauli coefficient is bounded by the norm of its term.
+
+Let $b=\beta/2$ and vectorize $e^{-bH}$, pairing each spin with its own copy. Its Euclidean norm is $\sqrt{Z}$ with $Z=\Tr e^{-\beta H}$. Across the paired cut, the Schmidt sum of the normalized vector is at most
+\begin{equation}\label{eq:pur}
+ S_*\equiv \exp(17b W_{\max}) .
+\end{equation}
+Indeed, expand around $H_L+H_R$ in the time-ordered Duhamel series. At order $a$ the nonnegative intervals $s_0,\ldots,s_a$ sum to $b$. For a word on the left, Schatten H\"older with exponents $2b/s_i$ on exponential factors and $\infty$ on insertions gives
+\[
+ \|e^{-s_0H_L}A_{j_1}e^{-s_1H_L}\cdots A_{j_a}e^{-s_aH_L}\|_F
+ \le \sqrt{Z_L}\prod_{\ell=1}^{a}\|A_{j_\ell}\|,
+ \qquad Z_L=\Tr e^{-\beta H_L}.
+\]
+Zero times have exponent $\infty$. For a product word multiply by its right counterpart to get its vectorized Schmidt sum. This sum is a nuclear norm after reshaping, hence subadditive. Summing indices and integrating over the simplex of volume $b^a/a!$ yields $\sqrt{Z_L Z_R}\exp(16b W)$. Eigenvalue perturbation gives $\sqrt{Z_L Z_R/Z}\le e^{b W}$.
+
+\key{All cuts at once}Beyond the first $d$ coefficients, each Schmidt coefficient is at most $S_*/d$, so the squared tail is at most $S_*^2/d$. Sweep from left to right and keep the leading $d$ left vectors of the current unfolding at each cut. Each current matrix is the original unfolding projected on the previously retained left space, tensored with the identity on the next site. Projecting a best original rank-$d$ approximation gives an admissible competitor. Thus each discarded squared norm is at most $S_*^2/d$. The subspaces, extended by the unvisited sites, are nested, so discarded pieces are orthogonal. The total vector error is at most $\sqrt{2N-1}\,S_*/\sqrt d$.
+
+Normalize the resulting MPS, form its projector and trace away the copies site by site. Normalization costs at most twice the vector error, the projector at most another factor two in trace norm, and partial trace contracts that distance. The MPO has bond at most $d^2$. Taking $d=\lceil16(2N-1)S_*^2/\varepsilon^2\rceil$ suffices.
+
+\key{Power laws}At most $r$ length-$r$ pairs cross a fixed cut. Consequently
+\[
+ W_{\max}\le J\sum_{r=1}^{2N-1}r^{1-\alpha},\qquad
+ L_\alpha(N)=O\Big(\log(N/\varepsilon)+B\sum_{r=1}^{2N-1}r^{1-\alpha}\Big).
+\]
+This proves the upper column on page 1. The worst logarithmic bond dimension at $\alpha=2$ is therefore of order $\log N$ at the stated temperatures. The argument establishes existence without constructing an efficient algorithm for general quantum bonds.
+
+\newpage
+\section{Relation to Physics Commons problem PC-5539}
+\key{Titov, submission \pc{324}}PC-5539 asks for a polynomial-time classical construction of a normalized matrix product state (MPS) close to the canonical Gibbs purification in Euclidean norm. For fixed local dimension, interaction order, per-site bound and inverse temperature, the deterministic algorithm in [3] uses bounded total crossing weight. The original exponent condition $\eta>2$ [8] implies that bound. Our slow-decay examples fall outside the uniform bounded-cut guarantee.
+
+\key{Kuang, submission \pc{12239}}The general Schmidt-sum estimate for arbitrary Hermitian interactions with logarithmic cut weight already gives polynomial-bond existence at inverse-square decay. Its application in Section~\ref{upper} overlaps that result. The randomized polynomial-time construction in [1] assumes diagonal interaction terms in a common product basis and on-site stoquastic hopping. The general existence statement has broader hypotheses than the algorithm.
+
+\key{The additional lower bound}Sections 1--4 bound the operator Schmidt rank of \emph{every} global trace-norm approximation, using one fixed connected, signed classical chain for each exponent. At inverse-square decay a polynomial can be necessary even when efficient construction is available. For slower summable powers the worst-case bond exceeds every polynomial. In particular a normalized purification MPS with paired sites and vector error at most $\varepsilon/2$ induces an MPO with trace-norm error at most $\varepsilon$ and at most the squared bond. This implication goes from purification to MPO. Neither an algorithmic lower bound for computing observables nor a representation bound for every site ordering follows.
+
+\key{Open question at a fixed exponent}Take $\alpha=3/2$, $B=60$ and $\varepsilon=1/10$. Prove $L_{3/2}(N)=O(N^{1/3})$ for the whole class on page 1, or exhibit a sequence with $L_{3/2}(N)/N^{1/3}$ unbounded. The lower construction reaches the proposed scale, while the absolute crossing-weight estimate gives $O(N^{1/2})$. The algorithmic question raised by [4,7] motivates the choice of geometry. The target here is a uniform representation bound.
+
+\subsection*{Sources and proof dependencies}
+{\small
+\setlength{\parskip}{4pt}
+[1] F.-Y. Kuang, \href{\kuang}{Constructing a Gibbs purification at inverse-square decay with on-site quantum hopping}, Physics Commons PC-5539, \pc{12239} (28 Dec 2026, UTC), Secs.~1--2.
+
+[2] H. Duminil-Copin, C. Garban and V. Tassion, \emph{Long-range models in 1D revisited}, \arx{2011.04642}, Sec.~2. Section~\ref{finite} gives the finite-volume argument used here.
+
+[3] D. Titov, \href{\titov}{A constructive polynomial-time purification algorithm for long-range 1D Gibbs states}, Physics Commons PC-5539, \pc{324} (8 Dec 2026, UTC), statement and Sec.~1.
+
+[4] R. Achutha, D. Kim, Y. Kimura and T. Kuwahara, \emph{Provably efficient simulation of 1D long-range interacting systems at any temperature}, \arx{2409.02819}, p.~5.
+
+[5] A. Riazanov and M. Vyalyiy, \emph{Exploring the bounds on the positive semidefinite rank}, \arx{1704.06507}, Thm.~4.1.
+
+[6] Y. Lavi, \emph{Vector packing and sharp bounds for matrices of bounded rank}, \arx{2612.02539}, Sec.~6.3.
+
+[7] D. Kim et al., \emph{Spectral small-incremental-entangling}, \arx{2509.12014}, Lemma~17 and Thm.~7.
+
+[8] Y. Chen et al. and Physics Commons Contributors, \href{https://doi.org/10.5281/zenodo.25305117}{Physics Commons} (2026), \href{https://openrsi.foundation/openrsi-physics/commons/p/PC-005539/}{problem PC-5539}.
+
+\key{Disclosure}OpenAI Codex assisted with conjectures, derivations, literature comparison, calculations and writing. This research note has not been peer reviewed. References [1,3] are public community submissions. The quantitative claims used here have proofs in this note.
+}
+\end{document}
